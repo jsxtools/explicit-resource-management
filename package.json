@@ -1,0 +1,69 @@
+{
+	"name": "@jsxtools/explicit-resource-management",
+	"version": "0.0.0",
+	"description": "Implementations of DisposableStack and AsyncDisposableStack",
+	"author": "Jonathan Neal <jonathantneal@hotmail.com> (https://jonneal.dev)",
+	"homepage": "https://github.com/jsxtools/explicit-resource-management#readme",
+	"license": "MIT-0",
+	"type": "module",
+	"exports": {
+		".": "./dist/explicit-resource-management.min.js"
+	},
+	"main": "./dist/explicit-resource-management.min.js",
+	"types": "./dist/explicit-resource-management.min.d.ts",
+	"files": [
+		"dist"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/jsxtools/explicit-resource-management.git"
+	},
+	"bugs": "https://github.com/jsxtools/explicit-resource-management/issues",
+	"sideEffects": false,
+	"keywords": [
+		"disposable",
+		"dispose",
+		"resource",
+		"management",
+		"using",
+		"polyfill",
+		"ponyfill",
+		"proposal",
+		"tc39",
+		"explicit-resource-management",
+		"DisposableStack",
+		"AsyncDisposableStack",
+		"SuppressedError"
+	],
+	"scripts": {
+		"build": "tsc",
+		"clean": "rm -rf coverage dist *.tsbuildinfo",
+		"format": "dprint fmt",
+		"format:check": "dprint check",
+		"lint": "biome check",
+		"lint:fix": "biome check --write",
+		"postbuild": "node scripts/minify.js",
+		"prepublishOnly": "npm run clean && npm run build && npm test",
+		"test": "npm run test:node && npm run test:chromium && npm run test:firefox && npm run test:webkit",
+		"test:chromium": "vitest run --browser.name=chromium",
+		"test:coverage": "vitest run --config vitest.node.config.ts --coverage",
+		"test:firefox": "vitest run --browser.name=firefox",
+		"test:node": "vitest run --config vitest.node.config.ts",
+		"test:watch": "vitest",
+		"test:webkit": "vitest run --browser.name=webkit",
+		"typecheck": "tsc --noEmit",
+		"vitest": "vitest"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.4.15",
+		"@types/node": "24.12.4",
+		"@vitest/browser-playwright": "4.1.6",
+		"@vitest/coverage-istanbul": "4.1.6",
+		"@vitest/ui": "4.1.6",
+		"dprint": "0.54.0",
+		"playwright": "1.60.0",
+		"terser": "5.47.1",
+		"typescript": "6.0.3",
+		"vitest": "4.1.6"
+	}
+}
